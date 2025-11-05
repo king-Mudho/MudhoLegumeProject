@@ -1,0 +1,388 @@
+/* AboutPage.css - Modern styling for About page */
+
+:root {
+    --primary-color: #4d8b31;
+    --primary-dark: #3c6e21;
+    --primary-light: #77b43d;
+    --accent-color: #ea5c2b;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --gray-color: #6c757d;
+    --gray-light: #e9ecef;
+    --border-radius: 12px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+  }
+  
+  /* Page setup */
+  .about-page {
+    --background: #f5f7fa;
+  }
+  
+  .about-toolbar {
+    --background: var(--primary-color);
+    --color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .about-content {
+    --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+  }
+  
+  /* Hero section */
+  .about-hero {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('/assets/img/beans-field.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+  }
+  
+  .about-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    animation: fadeInDown 0.8s ease-out;
+  }
+  
+  .about-hero p {
+    font-size: 1.25rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  .learn-more-btn {
+    --background: var(--accent-color);
+    --background-hover: #d74e1e;
+    --border-radius: 50px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+    animation: fadeInUp 1s ease-out;
+  }
+  
+  /* Section styling */
+  .features-section,
+  .team-section {
+    padding: 80px 20px;
+    background-color: white;
+  }
+  
+  .tech-section {
+    padding: 80px 20px;
+    background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+    color: white;
+    position: relative;
+  }
+  
+  .tech-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('/assets/img/pattern.png');
+    background-size: cover;
+    opacity: 0.05;
+    z-index: 0;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  
+  .section-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+  }
+  
+  .section-header.light h2 {
+    color: white;
+  }
+  
+  .section-divider {
+    height: 4px;
+    width: 80px;
+    background: var(--accent-color);
+    margin: 0 auto 20px;
+    border-radius: 50px;
+  }
+  
+  .section-header p {
+    font-size: 1.1rem;
+    color: var(--gray-color);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .section-header.light p {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  /* Feature cards */
+  .feature-card {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+    position: relative;
+    transform: translateY(0);
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-icon-wrapper {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  
+  .feature-icon {
+    font-size: 50px;
+    color: white;
+  }
+  
+  .feature-card ion-card-header {
+    padding: 15px 20px 5px;
+  }
+  
+  .feature-card ion-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    text-align: center;
+  }
+  
+  .feature-card ion-card-content {
+    padding: 5px 20px 20px;
+    text-align: center;
+    color: var(--gray-color);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  /* Technology grid */
+  .tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tech-item {
+    text-align: center;
+    width: 150px;
+  }
+  
+  .tech-icon {
+    background-color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+  }
+  
+  .tech-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .tech-icon img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .tech-item h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: white;
+  }
+  
+  /* Team section */
+  .team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .team-member {
+    width: 250px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .member-avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 5px solid white;
+    transition: var(--transition);
+  }
+  
+  .member-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  }
+  
+  .member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .team-member h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+  }
+  
+  .team-member p {
+    color: var(--gray-color);
+    margin-bottom: 8px;
+  }
+  
+  .member-bio {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 250px;
+    margin: 0 auto;
+  }
+  
+  /* Animations */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 991.98px) {
+    .about-hero {
+      height: 300px;
+    }
+    
+    .about-hero h1 {
+      font-size: 2rem;
+    }
+    
+    .features-section,
+    .tech-section,
+    .team-section {
+      padding: 60px 15px;
+    }
+    
+    .section-header h2 {
+      font-size: 1.8rem;
+    }
+  }
+  
+  @media (max-width: 767.98px) {
+    .about-hero {
+      height: 250px;
+    }
+    
+    .about-hero h1 {
+      font-size: 1.8rem;
+    }
+    
+    .about-hero p {
+      font-size: 1.1rem;
+    }
+    
+    .features-section,
+    .tech-section,
+    .team-section {
+      padding: 50px 15px;
+    }
+    
+    .tech-grid {
+      gap: 20px;
+    }
+    
+    .tech-icon {
+      width: 80px;
+      height: 80px;
+    }
+    
+    .tech-icon img {
+      width: 45px;
+      height: 45px;
+    }
+  }
+  
+  @media (max-width: 575.98px) {
+    .about-hero h1 {
+      font-size: 1.5rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.5rem;
+    }
+    
+    .tech-item {
+      width: 120px;
+    }
+    
+    .team-member {
+      width: 100%;
+      max-width: 250px;
+    }
+  }

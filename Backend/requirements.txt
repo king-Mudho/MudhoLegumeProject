@@ -1,0 +1,12 @@
+django
+Pillow
+graphene-django
+django-cors-headers
+numpy
+tensorflow
+django-cors-headers
+djangorestframework
+Pillow
+keras
+whitenoise
+djangorestframework-simplejwt

@@ -1,0 +1,7 @@
+{
+  "name": "BeanPlantDiseases",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

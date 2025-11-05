@@ -1,0 +1,655 @@
+/* PredictionPage.css - Enhanced styling for bean disease detection app */
+
+:root {
+  --primary-color: #4d8b31;
+  --primary-dark: #3c6e21;
+  --primary-light: #77b43d;
+  --accent-color: #ea5c2b;
+  --accent-light: #f08159;
+  --light-color: #f8f9fa;
+  --dark-color: #212529;
+  --gray-color: #6c757d;
+  --gray-light: #e9ecef;
+  --error-color: #dc3545;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+/* Page setup */
+.prediction-page {
+  --background: #f5f7fa;
+}
+
+.prediction-toolbar {
+  --background: var(--primary-color);
+  --color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-toolbar ion-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.prediction-content {
+  --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+/* Upload section */
+.upload-section {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 35px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 50px;
+  height: 3px;
+  background-color: var(--accent-color);
+  transform: translateX(-50%);
+  border-radius: 50px;
+}
+
+.subtitle {
+  color: var(--gray-color);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Upload area */
+.upload-area {
+  border: 2px dashed #ddd;
+  border-radius: var(--border-radius);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  transition: var(--transition);
+  background-color: var(--light-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  min-height: 250px;
+}
+
+.upload-area.dragging {
+  border-color: var(--primary-color);
+  background-color: rgba(77, 139, 49, 0.05);
+  transform: scale(1.02);
+}
+
+.upload-area.has-image {
+  border-style: solid;
+  border-color: var(--primary-light);
+  padding: 25px;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.upload-icon {
+  font-size: 70px;
+  color: var(--gray-color);
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.upload-placeholder h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+}
+
+.upload-placeholder p {
+  margin-bottom: 20px;
+  color: var(--gray-color);
+}
+
+.file-input {
+  display: none;
+}
+
+.file-input-label {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 12px 25px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(77, 139, 49, 0.25);
+}
+
+.file-input-label:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(77, 139, 49, 0.3);
+}
+
+/* Image preview */
+.preview-container {
+  width: 100%;
+}
+
+.image-preview-wrapper {
+  position: relative;
+  margin-bottom: 25px;
+  max-width: 400px;
+  margin: 0 auto 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.image-preview {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: white;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.remove-image-btn ion-icon {
+  font-size: 22px;
+  color: var(--error-color);
+}
+
+.remove-image-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Prediction result */
+.prediction-result {
+  text-align: center;
+  margin-bottom: 25px;
+  animation: fadeIn 0.5s ease-out;
+  background-color: rgba(77, 139, 49, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid var(--primary-color);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+}
+
+.progress-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.confidence-label {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--gray-color);
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.submit-button {
+  --background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  --background-hover: var(--primary-dark);
+  --border-radius: 50px;
+  --box-shadow: 0 6px 15px rgba(77, 139, 49, 0.25);
+  margin: 0;
+  height: 48px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.submit-button:hover {
+  --box-shadow: 0 8px 20px rgba(77, 139, 49, 0.3);
+  transform: translateY(-3px);
+}
+
+.view-details-button {
+  --background: linear-gradient(135deg, var(--accent-color), #d74e1e);
+  --background-hover: #d74e1e;
+  --border-radius: 50px;
+  --box-shadow: 0 6px 15px rgba(234, 92, 43, 0.25);
+  margin: 0;
+  height: 48px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.view-details-button:hover {
+  --box-shadow: 0 8px 20px rgba(234, 92, 43, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Help section */
+.help-section {
+  margin: 30px auto 0;
+  background-color: rgba(77, 139, 49, 0.05);
+  border-radius: 10px;
+  padding: 25px;
+  border-left: 4px solid var(--primary-color);
+  max-width: 600px;
+}
+
+.help-section h4 {
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.help-section h4::before {
+  content: '💡';
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.tips-list {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.tips-list li {
+  margin-bottom: 10px;
+  color: var(--gray-color);
+  position: relative;
+  padding-left: 5px;
+}
+
+.tips-list li:last-child {
+  margin-bottom: 0;
+}
+
+.tips-list li::marker {
+  color: var(--primary-color);
+}
+
+/* Modal styling */
+.results-modal {
+  --width: 90%;
+  --max-width: 700px;
+  --height: 80%;
+  --border-radius: 20px;
+  --box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-toolbar {
+  --background: var(--primary-color);
+  --color: white;
+}
+
+.modal-toolbar ion-title {
+  font-weight: 700;
+}
+
+.modal-content {
+  --background: #f8f9fa;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+/* Results container */
+.results-container {
+  padding: 0 0 30px;
+}
+
+.result-header {
+  background-color: white;
+  overflow: hidden;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.result-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.disease-summary {
+  padding: 25px;
+}
+
+.disease-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+
+.confidence-chip {
+  --background: rgba(77, 139, 49, 0.1);
+  --color: var(--primary-dark);
+  font-weight: 600;
+  height: auto;
+  padding: 10px 15px;
+}
+
+/* Details section */
+.details-section {
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  margin: 0 20px;
+}
+
+.detail-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 20px;
+}
+
+.detail-icon {
+  font-size: 26px;
+  margin-right: 15px;
+}
+
+.cause-icon {
+  color: var(--warning-color);
+}
+
+.cure-icon {
+  color: var(--success-color);
+}
+
+.prevention-section,
+.pesticides-section {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--gray-light);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  font-size: 24px;
+  color: var(--primary-color);
+  margin-right: 15px;
+}
+
+.prevention-list {
+  list-style: none;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+.prevention-item {
+  margin-bottom: 15px;
+  color: var(--gray-color);
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.bullet-point {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  margin-right: 10px;
+  line-height: 1;
+}
+
+.pesticides-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pesticide-chip {
+  --background: rgba(234, 92, 43, 0.1);
+  --color: var(--accent-color);
+  margin: 0;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 80px;
+  color: var(--gray-color);
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--dark-color);
+}
+
+.empty-state p {
+  color: var(--gray-color);
+}
+
+/* Custom progress bar styling */
+.custom-progress {
+  height: 14px;
+  border-radius: 10px;
+  background-color: var(--gray-light);
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+  border-radius: 10px;
+  transition: width 0.8s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Loading animation enhancement */
+ion-loading {
+  --background: rgba(255, 255, 255, 0.9);
+  --spinner-color: var(--primary-color);
+  --backdrop-opacity: 0.6;
+}
+
+/* Alert styling */
+ion-alert {
+  --backdrop-opacity: 0.7;
+}
+
+ion-alert.sc-ion-alert-md {
+  --max-width: 400px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .upload-section {
+    padding: 25px 20px;
+    border-radius: 12px;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .upload-icon {
+    font-size: 60px;
+  }
+  
+  .disease-name {
+    font-size: 1.5rem;
+  }
+  
+  .details-section {
+    padding: 20px;
+    margin: 0 15px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-container {
+    padding: 20px 15px;
+  }
+  
+  .disease-name {
+    font-size: 1.3rem;
+  }
+  
+  .detail-icon {
+    font-size: 22px;
+  }
+  
+  .section-icon {
+    font-size: 20px;
+  }
+  
+  .empty-icon {
+    font-size: 60px;
+  }
+  
+  .empty-state h3 {
+    font-size: 1.2rem;
+  }
+}

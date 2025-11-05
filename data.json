@@ -1,0 +1,49 @@
+[
+    {
+      "disease": "Angular Leaf Spot (ALS)",
+      "cause": {
+        "description": "Angular Leaf Spot is caused by the bacterium Pseudomonas syringae pv. lachrymans. It affects various plants, notably cucumbers and other cucurbits, causing water-soaked spots on leaves that eventually turn necrotic and angular in shape, limited by veins."
+      },
+      "prevention": {
+        "strategies": [
+          "Use certified disease-free seeds.",
+          "Implement crop rotation with non-host crops for at least 2-3 years.",
+          "Avoid overhead irrigation to minimize leaf wetness.",
+          "Practice good field sanitation by removing and destroying infected plant debris.",
+          "Ensure adequate plant spacing to improve air circulation around the plants."
+        ]
+      },
+      "pesticides": {
+        "description": "Chemical control is not typically recommended as the primary management strategy for ALS. However, copper-based fungicides may provide some level of protection when used as part of an integrated disease management program. Always follow label instructions and consider the impact on beneficial organisms and the environment."
+      },
+      "cure": {
+        "approaches": [
+          "There is no cure for plants already infected with Angular Leaf Spot. Management focuses on preventing spread and minimizing impact.",
+          "Remove and destroy infected plants to reduce the source of bacteria.",
+          "Apply appropriate bactericides or fungicides as a preventive measure in fields with a history of ALS, taking care to rotate chemical classes to avoid developing resistance."
+        ]
+      }
+    }
+  ]
+
+
+
+  [
+    {
+      "disease": "Bean Rust",
+      "cause": "Caused by the fungus Uromyces appendiculatus, bean rust is a common and serious disease affecting beans. It typically manifests as small, raised, reddish-brown pustules on the leaves and sometimes stems and pods. The fungus thrives in humid conditions and can spread rapidly.",
+      "prevention": [
+        "Plant resistant bean varieties when available.",
+        "Ensure proper air circulation by spacing plants adequately and practicing good weed control.",
+        "Avoid overhead watering to minimize leaf wetness, or water early in the day to allow leaves to dry.",
+        "Rotate crops, allowing at least two years before planting beans in the same area again to reduce soil-borne spore loads."
+      ],
+      "pesticides": [
+        "Fungicides containing chlorothalonil, mancozeb, or copper-based products can be effective when applied at the first sign of disease and repeated as necessary following label directions.",
+        "Organic options include copper-based fungicides, which should be used as part of an integrated disease management strategy."
+      ],
+      "cure": "Once plants are heavily infected, it's difficult to completely cure bean rust. Removing and destroying infected leaves can help reduce the spread of the disease. If the infection is widespread, it may be necessary to remove entire plants to protect the rest of the crop. Preventative measures and timely application of appropriate fungicides are crucial for managing bean rust."
+    }
+  ]
+  
+  

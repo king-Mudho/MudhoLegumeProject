@@ -1,0 +1,8 @@
+tensorflow @ file:///home/hitman/Downloads/tensorflow-2.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=e8f0b69ee2f800399fc6bc7ec55fecfa33662d136e425485959d90638f32a32a
+tensorflow-datasets==4.9.3
+tensorflow-estimator==2.13.0
+tensorflow-hub==0.14.0
+tensorflow-io-gcs-filesystem==0.32.0
+tensorflow-metadata==1.14.0
+tensorflow-recommenders==0.7.3
+pillow
