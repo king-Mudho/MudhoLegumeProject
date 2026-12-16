@@ -91,7 +91,7 @@ Severity: 🔴 critical, 🟠 high, 🟡 medium, ⚪ low. ✅ = fixed in this ch
 | F7 | 🟡 | Signup errors never shown (read `message` that the API didn't send) | ✅ |
 | F8 | 🟡 | No handling for healthy / low-confidence results; no disclaimer | ✅ |
 | F9 | 🟡 | `npm run build` used `sudo mv` (fails on Windows/CI) | ✅ `build:backend` |
-| F10 | 🟠 | Capacitor `appId` is still the template `io.ionic.starter` | **You decide**: pick a permanent ID (e.g. `com.mudhotech.legumedoctor`) **before** the first Play Store upload. It cannot change later. |
+| F10 | ✅ | Capacitor `appId` was the template `io.ionic.starter` | Set to `com.mudhotech.legumedoctor`. It cannot change after the first Play Store upload. |
 | F11 | 🟡 | chiShona/isiNdebele cover only the login screen; most UI text is hard-coded English | Open: needs native speakers |
 | F12 | 🟡 | `MainMenuPage` nests a second `BrowserRouter` inside `IonReactRouter` | Open (works; refactor later) |
 | F13 | ⚪ | Bootstrap + Ionic both bundled: JS chunk > 500 kB | Open: pick one UI kit, code-split |
