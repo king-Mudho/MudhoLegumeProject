@@ -41,7 +41,7 @@ const HomePage = () => {
 
             <div className="stats-container">
               <div className="stat-card">
-                <div className="stat-value">~80%</div>
+                <div className="stat-value">97%</div>
                 <div className="stat-label">Test-set Accuracy</div>
               </div>
               <div className="stat-card">

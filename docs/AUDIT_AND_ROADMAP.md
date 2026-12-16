@@ -36,8 +36,20 @@ Model `Backend/legumebeans.h5`, official *beans* test split, 128 images:
 | Healthy found | 40 / 42 | 34 / 42 |
 | Confidence ≥ 0.8 | always "1.0" | 77% of images, **88.9% accurate** |
 
-Bean Rust is still the weak class: it is often confused with Angular Leaf Spot. This is the main
-reason to retrain (see roadmap).
+**Update (retrained, model `effb0-v2`):** an EfficientNetB0 transfer-learning model
+(`Train/train_transfer.py`) now serves by default. Same 128 test images, evaluated once:
+
+| | `cnn-v1` (fixed) | `effb0-v2` |
+|---|---|---|
+| Accuracy | 80.5% | **96.9%** |
+| Angular Leaf Spot found | 42 / 43 | 41 / 43 |
+| Bean Rust found | 27 / 43 | **41 / 43** |
+| Healthy found | 34 / 42 | **42 / 42** |
+| Confidence ≥ 0.8 | 77% of images, 88.9% accurate | 95% of images, **98.3% accurate** |
+
+The remaining errors are Angular Leaf Spot vs Bean Rust confusions (2 each way). These test images
+come from the same source as the training data, so accuracy on local farm photos still has to be
+measured.
 
 ## 3. Findings
 
@@ -93,7 +105,7 @@ Severity: 🔴 critical, 🟠 high, 🟡 medium, ⚪ low. ✅ = fixed in this ch
 | T2 | 🟡 | `Train/requirements.txt` pointed at a local `.whl` on another machine | ✅ |
 | T3 | 🟡 | `streamlit.py` had the same preprocessing bug | ✅ |
 | T4 | 🟡 | `comparing models.py` plots made-up numbers (0.85 / 0.82), not measurements | Open: compute from real evaluations |
-| T5 | 🟡 | `MobileNetV2.py` scales to [0,1]; MobileNetV2 expects `preprocess_input` ([-1,1]) | Open |
+| T5 | 🟡 | `MobileNetV2.py` scales to [0,1]; MobileNetV2 expects `preprocess_input` ([-1,1]) | Superseded by `train_transfer.py` |
 | T6 | ⚪ | Model files duplicated in `Train/` and `Backend/`, all in git | Open: Git LFS or object storage |
 
 ### Repository: needs your action
@@ -121,10 +133,10 @@ Severity: 🔴 critical, 🟠 high, 🟡 medium, ⚪ low. ✅ = fixed in this ch
    ingredients approved locally, give doses and safety intervals, and keep the disclaimer.
 
 ### Phase 1: better model = the product (4–8 weeks)
-- **Retrain with transfer learning** (EfficientNet/MobileNetV3 with correct `preprocess_input`), class
-  weights, and stronger augmentation. Target: Bean Rust recall above 85%.
+- ✅ **Retrained with transfer learning** (EfficientNetB0, augmentation): Bean Rust recall 95% on the test split (`effb0-v2`).
+- **Measure on local photos:** build a labelled set of 100+ Zimbabwean field photos per class, reviewed by an agronomist, and report accuracy on it before making public claims.
 - **Collect local field photos.** The *beans* dataset is from Uganda. The diagnosis history (with consent) gives you a labelled-data pipeline: add an "Was this right?" button and an agronomist review queue in the admin.
-- **On-device model (TFLite)** for offline use in low-connectivity areas. `legumebeans.tflite` already exists. This is also a strong premium feature.
+- **On-device model (TFLite)** for offline use in low-connectivity areas. Retrain with `--no-antialias` to get a TFLite export of the new model. This is also a strong premium feature.
 - Add more crops and diseases under the "legume" brand (cowpea, groundnut, soybean). Each new class adds value.
 
 ### Phase 2: monetise
