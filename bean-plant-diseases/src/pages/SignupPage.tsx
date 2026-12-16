@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { IonContent, IonPage, IonButton, IonInput, IonItem, IonLabel, IonToast, IonIcon, IonSpinner } from '@ionic/react';
 import { personOutline, mailOutline, lockClosedOutline, checkmarkOutline } from 'ionicons/icons';
-import axios from 'axios';
 import './SignupPage.css';
-import { BASE_API } from '../api';
+import { Link, useHistory } from 'react-router-dom';
+import { api, errorMessage } from '../api';
 
 const SignupPage: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -14,6 +14,7 @@ const SignupPage: React.FC = () => {
   const [toastMessage, setToastMessage] = useState('');
   const [toastColor, setToastColor] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const history = useHistory();
 
   const handleSignup = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -27,43 +28,22 @@ const SignupPage: React.FC = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${BASE_API}/api/register/`, {
-        username,
-        email,
+      await api.post('/register/', {
+        username: username.trim(),
+        email: email.trim(),
         password,
         confirm_password,
       });
-
-      console.log('Signup successful:', response.data);
-      if (response.data.message) {
-        setToastMessage(response.data.message);
-      } else {
-        setToastMessage('Signup successful! Please log in.');
-      }
+      setToastMessage('Account created! Please log in.');
       setToastColor('success');
       setShowToast(true);
-      
-      // Redirect to login after successful signup with a short delay
-      setTimeout(() => {
-        window.location.href = '/login/';
-      }, 1500);
-      
-    } catch (error: any) {
-      console.error('Error during signup:', error);
-      if (error.response && error.response.data && error.response.data.message) {
-        setToastMessage(error.response.data.message);
-      } else {
-        setToastMessage('Error during signup. Please try again.');
-      }
+      // Keep the button disabled while we redirect.
+      setTimeout(() => history.replace('/login'), 1500);
+    } catch (error) {
+      setToastMessage(errorMessage(error, 'Error during signup. Please try again.'));
       setToastColor('danger');
       setShowToast(true);
       setIsLoading(false);
-    } finally {
-      // Only set loading to false if there was an error
-      // For success case, we keep loading true during redirect
-      if (toastColor === 'danger') {
-        setIsLoading(false);
-      }
     }
   };
 
@@ -167,7 +147,7 @@ const SignupPage: React.FC = () => {
                     
                     <div className="text-center mt-4">
                       <p className="login-link">
-                        Already have an account? <a href="/login/">Sign In</a>
+                        Already have an account? <Link to="/login">Sign In</Link>
                       </p>
                     </div>
                   </form>

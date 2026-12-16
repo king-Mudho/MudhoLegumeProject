@@ -1,10 +1,20 @@
 {
-    "username": "Username",
-    "password": "Password",
-    "login": "Login",
-    "dontHaveAccount": "Don't have an account?",
-    "signUp": "Sign Up",
-    "loginFailed": "Invalid username or password.",
-    "loginSuccessful": "Login successful"
-  }
-  
+  "username": "Username",
+  "password": "Password",
+  "login": "Login",
+  "dontHaveAccount": "Don't have an account?",
+  "signUp": "Sign Up",
+  "loginFailed": "Invalid username or password.",
+  "loginSuccessful": "Login successful",
+  "cause": "Cause",
+  "close": "Close",
+  "cure": "Cure",
+  "diseaseInformation": "Disease Information",
+  "inspectionResults": "Inspection Results",
+  "loggingIn": "Logging in...",
+  "name": "Name",
+  "pesticides": "Pesticides",
+  "preventionStrategies": "Prevention Strategies",
+  "signInToContinue": "Please sign in to continue",
+  "welcomeBack": "Welcome Back"
+}

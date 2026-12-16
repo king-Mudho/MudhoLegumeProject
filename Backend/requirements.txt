@@ -1,12 +1,15 @@
-django
-Pillow
-graphene-django
-django-cors-headers
-numpy
-tensorflow
-django-cors-headers
-djangorestframework
-Pillow
-keras
-whitenoise
-djangorestframework-simplejwt
+# Runtime dependencies for the API. Python 3.12.
+Django>=5.2,<5.3  # LTS
+djangorestframework>=3.15,<3.17
+djangorestframework-simplejwt>=5.3,<6
+django-cors-headers>=4.4,<5
+whitenoise>=6.7,<7
+dj-database-url>=2.2,<3
+python-dotenv>=1.0,<2
+psycopg[binary]>=3.2,<4
+gunicorn>=23,<24
+Pillow>=10.4,<12
+numpy>=1.26,<2
+# legumebeans.h5 (saved with Keras 2.15) verified to load and predict correctly on TF 2.18 / Keras 3.
+tensorflow-cpu>=2.18,<2.19; sys_platform != "darwin"
+tensorflow>=2.18,<2.19; sys_platform == "darwin"

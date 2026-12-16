@@ -25,7 +25,7 @@ i18n
             },
         },
         fallbackLng: 'en',
-        debug: true,
+        debug: import.meta.env.DEV,
         interpolation: {
             escapeValue: false, // React already escapes by default
         },

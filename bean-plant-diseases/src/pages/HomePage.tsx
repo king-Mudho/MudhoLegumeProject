@@ -41,20 +41,20 @@ const HomePage = () => {
 
             <div className="stats-container">
               <div className="stat-card">
-                <div className="stat-value">95%</div>
-                <div className="stat-label">Detection Accuracy</div>
+                <div className="stat-value">~80%</div>
+                <div className="stat-label">Test-set Accuracy</div>
               </div>
               <div className="stat-card">
-                <div className="stat-value">60%</div>
-                <div className="stat-label">Yield Improvement</div>
+                <div className="stat-value">&lt;10s</div>
+                <div className="stat-label">Time to Result</div>
               </div>
               <div className="stat-card">
-                <div className="stat-value">5k+</div>
-                <div className="stat-label">Farmers Helped</div>
+                <div className="stat-value">20</div>
+                <div className="stat-label">Free Scans per Day</div>
               </div>
               <div className="stat-card">
-                <div className="stat-value">12</div>
-                <div className="stat-label">Disease Types</div>
+                <div className="stat-value">2</div>
+                <div className="stat-label">Diseases Detected</div>
               </div>
             </div>
           </div>
@@ -127,7 +127,7 @@ const HomePage = () => {
                   <IonCardTitle>Disease Detection</IonCardTitle>
                 </IonCardHeader>
                 <IonCardContent>
-                  Identify common bean diseases with 95% accuracy using our advanced image recognition technology
+                  Detect Angular Leaf Spot and Bean Rust from a single leaf photo using image recognition
                 </IonCardContent>
               </IonCard>
               
@@ -172,7 +172,7 @@ const HomePage = () => {
           {/* CTA Section */}
           <div className="cta-section">
             <h2 className="cta-title">Ready to protect your bean crops?</h2>
-            <p className="cta-description">Join thousands of farmers who are already using our AI-powered disease detection</p>
+            <p className="cta-description">Start checking your bean crop with AI-powered disease detection</p>
             <Link to="/home/predictions">
               <IonButton className="cta-button large" shape="round" size="large">
                 Start Your First Scan

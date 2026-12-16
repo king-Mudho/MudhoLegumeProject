@@ -30,7 +30,7 @@ import HomePage from "./HomePage";
 import PredictionPage from "./PredictionPage";
 import AboutPage from "./AboutPage";
 import backgroundImage from "/assets/img/bg.png";
-import { BASE_API } from "../api";
+import { api, auth, BASE_API, logout, Me } from "../api";
 import "./MainMenuPage.css"; // We'll create this CSS file
 
 const MainMenuPage = () => {
@@ -38,13 +38,19 @@ const MainMenuPage = () => {
   const [showModal, setShowModal] = useState(false);
   const [username, setUsername] = useState("User");
   const [expanded, setExpanded] = useState(false);
+  const [isStaff, setIsStaff] = useState(false);
 
   useEffect(() => {
-    // You can fetch the user's name here from localStorage or API
-    const storedUsername = localStorage.getItem("username");
-    if (storedUsername) {
-      setUsername(storedUsername);
-    }
+    const storedUsername = auth.getUsername();
+    if (storedUsername) setUsername(storedUsername);
+    // Confirms the session is still valid (401 -> refresh or redirect to login).
+    api
+      .get<Me>("/me/")
+      .then(({ data }) => {
+        setUsername(data.username);
+        setIsStaff(data.is_staff);
+      })
+      .catch(() => undefined);
   }, []);
 
   const handleCloseSidebar = () => setShowSidebar(false);
@@ -52,11 +58,9 @@ const MainMenuPage = () => {
   const handleCloseModal = () => setShowModal(false);
   const handleShowModal = () => setShowModal(true);
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("username");
-    console.log("User logged out");
-    window.location.href = "/login"; // Redirect to login
+  const handleLogout = async () => {
+    await logout();
+    window.location.assign("/login");
   };
 
   return (
@@ -209,6 +213,7 @@ const MainMenuPage = () => {
 
               <div className="sidebar-divider"></div>
 
+              {isStaff && (
               <Nav.Item>
                 <Nav.Link
                   href={`${BASE_API}/admin/`}
@@ -220,6 +225,7 @@ const MainMenuPage = () => {
                   <span>Admin Portal</span>
                 </Nav.Link>
               </Nav.Item>
+              )}
 
               <Nav.Item>
                 <Nav.Link
@@ -233,7 +239,7 @@ const MainMenuPage = () => {
             </Nav>
 
             <div className="sidebar-footer">
-              <p>Legume Doctor &copy; 2025</p>
+              <p>Legume Doctor &copy; {new Date().getFullYear()}</p>
               <p>Helping farmers grow healthy crops</p>
             </div>
           </Offcanvas.Body>

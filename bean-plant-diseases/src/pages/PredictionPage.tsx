@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import axios from 'axios';
 import {
   IonAlert,
   IonButton,
@@ -43,7 +42,7 @@ import {
 } from 'ionicons/icons';
 import ProgressBarWithText from './ProgressBarWithText';
 import './PredictionPage.css';
-import { BASE_API } from '../api';
+import { api, errorMessage } from '../api';
 
 const PredictionPage = () => {
   const [selectedFile, setSelectedFile] = useState<any>(null);
@@ -54,6 +53,7 @@ const PredictionPage = () => {
   const [showModal, setShowModal] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [showActionSheet, setShowActionSheet] = useState<boolean>(false);
+  const [alertMessage, setAlertMessage] = useState<string>('');
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -70,10 +70,12 @@ const PredictionPage = () => {
     setShowAlert(false);
   };
 
-  const handleFileInputChange = (event: any) => {
+  const handleFileInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setResponseData({ p: '', s: 0 });
-    const file = event.target.files[0];
-    processFile(file);
+    const file = event.target.files?.[0];
+    if (file) processFile(file);
+    // Allow selecting the same file again.
+    event.target.value = '';
   };
 
   const processFile = (file: File) => {
@@ -128,29 +130,30 @@ const PredictionPage = () => {
     }
   };
 
-  const handleSubmit = async (event: any) => {
+  const handleSubmit = async (event: React.MouseEvent) => {
     event.preventDefault();
+    if (!selectedFile) return;
 
     setShowLoading(true);
     try {
       const formData = new FormData();
       formData.append('image', selectedFile);
-
-      const response = await axios.post(`${BASE_API}/api/upload/image/`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-
+      // Let the browser set the multipart boundary.
+      const response = await api.post('/upload/image/', formData);
       setResponseData(response.data);
-      setShowLoading(false);
       setShowModal(true);
     } catch (error) {
-      setShowLoading(false);
+      setAlertMessage(
+        errorMessage(error, 'Please try again with a different image or check your connection.'),
+      );
       handleShowAlert();
-      console.error('Error uploading image:', error);
+    } finally {
+      setShowLoading(false);
     }
   };
+
+  const isUncertain = responseData.diagnosis && !responseData.diagnosis.is_confident;
+  const isHealthy = responseData.diagnosis?.label === 'healthy';
 
   const closeModal = () => {
     setShowModal(false);
@@ -231,7 +234,16 @@ const PredictionPage = () => {
                   
                   {responseData.p && (
                     <div className="prediction-result">
-                      <h3 className="result-title">{responseData.p}</h3>
+                      <h3 className="result-title">{isUncertain ? `Possibly ${responseData.p}` : responseData.p}</h3>
+                      {isUncertain && (
+                        <p className="subtitle">
+                          The model is not confident. Retake a sharper, well-lit photo of a single leaf,
+                          or consult an agronomist.
+                        </p>
+                      )}
+                      {isHealthy && !isUncertain && (
+                        <p className="subtitle">No disease detected. Keep monitoring your crop regularly.</p>
+                      )}
                       <div className="progress-container">
                         <ProgressBarWithText progress={responseData.s} />
                         <span className="confidence-label">Confidence Level</span>
@@ -299,7 +311,7 @@ const PredictionPage = () => {
           onDidDismiss={() => setShowAlert(false)}
           header={'Analysis Error'}
           subHeader={'Unable to process your image'}
-          message={'Please try again with a different image or check your connection.'}
+          message={alertMessage}
           buttons={[
             {
               text: 'Try Again',
@@ -352,6 +364,7 @@ const PredictionPage = () => {
                 <div className="result-header">
                   <img src={imagePreview} alt="Analyzed Plant" className="result-image" />
                   <div className="disease-summary">
+                    {isUncertain && <IonBadge color="warning">Low confidence</IonBadge>}
                     <h2 className="disease-name">{responseData.disease.name}</h2>
                     <IonChip className="confidence-chip">
                       <IonLabel>Confidence: {Math.round(responseData.s * 100)}%</IonLabel>
@@ -409,11 +422,19 @@ const PredictionPage = () => {
               </div>
             ) : (
               <div className="empty-state">
-                <IonIcon icon={alertCircleOutline} className="empty-icon" />
-                <h3>No detailed information available</h3>
-                <p>Please complete the analysis first.</p>
+                <IonIcon icon={isHealthy ? checkmarkCircleOutline : alertCircleOutline} className="empty-icon" />
+                <h3>{isHealthy ? 'Your plant looks healthy' : 'No detailed information available'}</h3>
+                <p>
+                  {isHealthy
+                    ? `Confidence: ${Math.round(responseData.s * 100)}%. Keep monitoring for early signs of disease.`
+                    : 'Please complete the analysis first.'}
+                </p>
               </div>
             )}
+            <p className="ion-padding" style={{ fontSize: '0.8rem', opacity: 0.7 }}>
+              This is an AI-assisted estimate, not a laboratory diagnosis. Always follow pesticide label
+              instructions and local regulations, and confirm with an agricultural extension officer.
+            </p>
           </IonContent>
         </IonModal>
       </IonContent>

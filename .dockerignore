@@ -1,0 +1,13 @@
+.git
+**/__pycache__
+**/node_modules
+Backend/venv
+Backend/db.sqlite3
+Backend/uploads
+Backend/staticfiles
+Backend/dist
+Backend/.env
+bean-plant-diseases/dist
+bean-plant-diseases/android
+bean-plant-diseases/cypress
+Train
