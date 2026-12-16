@@ -26,7 +26,9 @@ if load_dotenv is not None:
 
 
 def env(name: str, default: str | None = None) -> str | None:
-    return os.environ.get(name, default)
+    # An empty value (e.g. "DATABASE_URL=" copied from .env.example) means "not set".
+    value = os.environ.get(name)
+    return default if value is None or value.strip() == "" else value
 
 
 def env_bool(name: str, default: bool = False) -> bool:
