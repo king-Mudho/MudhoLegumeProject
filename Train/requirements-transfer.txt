@@ -1,0 +1,6 @@
+# For train_transfer.py (Python 3.12). Matches the backend's TensorFlow.
+tensorflow-cpu>=2.18,<2.19; sys_platform != "darwin"
+tensorflow>=2.18,<2.19; sys_platform == "darwin"
+numpy>=1.26,<2.1
+pyarrow>=15
+pillow>=10

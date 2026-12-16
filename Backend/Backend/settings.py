@@ -26,7 +26,9 @@ if load_dotenv is not None:
 
 
 def env(name: str, default: str | None = None) -> str | None:
-    return os.environ.get(name, default)
+    # An empty value (e.g. "DATABASE_URL=" copied from .env.example) means "not set".
+    value = os.environ.get(name)
+    return default if value is None or value.strip() == "" else value
 
 
 def env_bool(name: str, default: bool = False) -> bool:
@@ -220,8 +222,11 @@ SIMPLE_JWT = {
 # ---------------------------------------------------------------------------
 # Disease classifier
 # ---------------------------------------------------------------------------
-ML_MODEL_PATH = Path(env("ML_MODEL_PATH", str(BASE_DIR / "legumebeans.h5")))
-ML_MODEL_VERSION = env("ML_MODEL_VERSION", "cnn-v1")
+# Default: EfficientNetB0 transfer-learning model (96.9% on the beans test split,
+# see models/legume_effb0-v2.json). Roll back with ML_MODEL_PATH=legumebeans.h5
+# and ML_MODEL_VERSION=cnn-v1 (80.5%).
+ML_MODEL_PATH = Path(env("ML_MODEL_PATH", str(BASE_DIR / "models" / "legume_effb0-v2.keras")))
+ML_MODEL_VERSION = env("ML_MODEL_VERSION", "effb0-v2")
 # Class order must match the training labels (TFDS "beans").
 ML_CLASS_LABELS = ["angular_leaf_spot", "bean_rust", "healthy"]
 ML_INPUT_SIZE = (500, 500)

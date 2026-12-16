@@ -10,9 +10,11 @@ chiShona and isiNdebele in progress.
 | Mobile & web app | `bean-plant-diseases/` | Ionic React, Capacitor (Android/iOS), Vite |
 | Model training | `Train/` | TensorFlow / Keras, TFDS `beans` dataset |
 
-**Model:** CNN, 500×500 RGB input. On the official *beans* test split (128 images) it gets
-**80.5% accuracy**. Results with ≥ 80% confidence (77% of images) are right 88.9% of the time.
-Predictions below `ML_CONFIDENCE_THRESHOLD` are shown to users as uncertain.
+**Model (`effb0-v2`):** EfficientNetB0 fine-tuned with transfer learning, 500×500 RGB input.
+On the official *beans* test split (128 images) it gets **96.9% accuracy** (Bean Rust found in
+41 of 43 cases), up from 80.5% for the previous CNN (`cnn-v1`). Model card:
+`Backend/models/legume_effb0-v2.json`. Predictions below `ML_CONFIDENCE_THRESHOLD` are shown
+to users as uncertain.
 See [docs/AUDIT_AND_ROADMAP.md](docs/AUDIT_AND_ROADMAP.md).
 
 ---
@@ -90,7 +92,17 @@ Errors always include a human-readable `message` field.
 
 ## Training
 
-See `Train/train.ipynb` (Colab). **Serving must use the same preprocessing as training:**
-RGB, resize to 500×500, divide pixels by 255 (`Backend/management/ml.py`).
-After retraining, copy the `.h5`/`.keras` file to the server, set `ML_MODEL_PATH`, and
-increase `ML_MODEL_VERSION` so each diagnosis records which model produced it.
+```bash
+cd Train
+pip install -r requirements-transfer.txt
+# Download the 3 parquet files from https://huggingface.co/datasets/AI-Lab-Makerere/beans/tree/main/data into ./beans
+python train_transfer.py --data-dir ./beans --out ./artifacts --version effb0-v3
+```
+
+About 25 minutes on a 12-core CPU. The script picks the best checkpoint on the validation split,
+evaluates on the test split once, and writes the `.keras` model plus a JSON model card.
+The model takes RGB 500×500 pixels scaled to [0, 1]; resizing and normalisation happen inside
+the model, so the backend needs no code change. To deploy, copy the `.keras` file to
+`Backend/models/`, set `ML_MODEL_PATH` and a new `ML_MODEL_VERSION` (each diagnosis records it).
+For an on-device (TFLite) model, train with `--no-antialias`.
+The old notebook (`Train/train.ipynb`) produced `cnn-v1`; its TFDS data source no longer downloads.

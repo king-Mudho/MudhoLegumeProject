@@ -16,6 +16,7 @@ htmlcov/
 
 # ---- Django runtime data (never commit: user data & credentials)
 Backend/db.sqlite3
+Backend/*.sqlite3*
 Backend/uploads/
 Backend/staticfiles/
 Backend/dist/
