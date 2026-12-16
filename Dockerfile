@@ -2,7 +2,7 @@
 # Production image: builds the Ionic web app, then serves it + the API with gunicorn.
 
 # ---- 1. Web app ------------------------------------------------------------
-FROM node:22-alpine AS web
+FROM node:24-alpine AS web
 WORKDIR /web
 COPY bean-plant-diseases/package.json bean-plant-diseases/package-lock.json ./
 RUN npm ci --no-audit --no-fund
