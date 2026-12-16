@@ -1,15 +1,17 @@
 {
   "name": "bean-plant-diseases",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && sudo mv -f dist ../Backend",
+    "build": "tsc && vite build",
+    "build:backend": "tsc && vite build --outDir ../Backend/dist --emptyOutDir",
     "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "test.e2e": "cypress run",
-    "test.unit": "vitest",
-    "lint": "eslint"
+    "test.unit": "vitest run",
+    "lint": "eslint src --ext .ts,.tsx"
   },
   "dependencies": {
     "@capacitor/android": "5.7.0",
@@ -58,5 +60,5 @@
     "vite": "5.4.19",
     "vitest": "^0.34.6"
   },
-  "description": "An Ionic project"
+  "description": "Legume Doctor - bean leaf disease detection app (Ionic + Capacitor)"
 }

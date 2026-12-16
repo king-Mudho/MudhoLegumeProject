@@ -12,7 +12,8 @@ const LanguageSwitcher = () => {
   return (
     <div>
       <IonButton onClick={() => changeLanguage('en')}>English</IonButton>
-      <IonButton onClick={() => changeLanguage('es')}>Español</IonButton>
+      <IonButton onClick={() => changeLanguage('sh')}>chiShona</IonButton>
+      <IonButton onClick={() => changeLanguage('nd')}>isiNdebele</IonButton>
     </div>
   );
 };

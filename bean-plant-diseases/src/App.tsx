@@ -7,9 +7,9 @@ import { Route, Redirect } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import HomePage from './pages/HomePage';
-import PredictionPage from './pages/PredictionPage';
 import AboutPage from './pages/AboutPage';
 import MainMenuPage from './pages/MainMenuPage';
+import { auth } from './api';
 
 // Internationalization
 import './i18n';
@@ -44,12 +44,19 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonRouterOutlet>
         {/* Main Routes */}
-        <Route path="/home" component={MainMenuPage} /> 
-        <Route path="/login" component={LoginPage} exact />
+        <Route
+          path="/home"
+          render={() => (auth.isLoggedIn() ? <MainMenuPage /> : <Redirect to="/login" />)}
+        />
+        <Route
+          path="/login"
+          exact
+          render={() => (auth.isLoggedIn() ? <Redirect to="/home" /> : <LoginPage />)}
+        />
         <Route path="/signup" component={SignupPage} exact />
-        <Route path="/prediction" component={PredictionPage} exact />
+        <Route path="/prediction" exact render={() => <Redirect to="/home/predictions" />} />
         <Route path="/about" component={AboutPage} exact />
-        <Redirect exact from="/" to="/login" />
+        <Redirect exact from="/" to="/home" />
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>

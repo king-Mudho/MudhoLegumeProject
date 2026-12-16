@@ -10,11 +10,10 @@ import {
   IonSpinner
 } from '@ionic/react';
 import { mailOutline, lockClosedOutline, logoGoogle, logoFacebook } from 'ionicons/icons';
-import axios from 'axios';
 import './LoginPage.css';
-import { useHistory } from 'react-router';
+import { Link, useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BASE_API } from '../api';
+import { errorMessage as apiErrorMessage, login } from '../api';
 
 const LoginPage: React.FC = () => {
   const { t } = useTranslation();
@@ -25,26 +24,15 @@ const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const history = useHistory();
 
-  // Debug output to verify the component is rendering
-  console.log('LoginPage rendering');
-
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
     try {
-      console.log('Attempting login with:', { username, BASE_API });
-      const response = await axios.post(`${BASE_API}/api/token/`, {
-        username,
-        password,
-      });
-      
-      const token = response.data.access;
-      localStorage.setItem('token', token);
-      console.log('Login successful, token:', token);
-      history.push('/home');
+      await login(username.trim(), password);
+      setPassword('');
+      history.replace('/home');
     } catch (error) {
-      console.error('Login failed:', error);
-      setErrorMessage(t('loginFailed') || 'Login failed. Please check your credentials.');
+      setErrorMessage(apiErrorMessage(error, t('loginFailed') || 'Login failed. Please check your credentials.'));
       setShowToast(true);
     } finally {
       setIsLoading(false);
@@ -120,7 +108,7 @@ const LoginPage: React.FC = () => {
               
               <div className="text-center mt-3">
                 <p>{t('dontHaveAccount') || "Don't have an account?"} 
-                  <a href="/signup" className="ms-1">{t('signUp') || 'Sign up'}</a>
+                  <Link to="/signup" className="ms-1">{t('signUp') || 'Sign up'}</Link>
                 </p>
               </div>
             </form>

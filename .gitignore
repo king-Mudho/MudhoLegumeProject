@@ -1,22 +1,51 @@
+# ---- Secrets / local config
+.env
+.env.*
+!.env.example
+
+# ---- Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Django runtime data (never commit: user data & credentials)
+Backend/db.sqlite3
+Backend/uploads/
+Backend/staticfiles/
+Backend/dist/
+Backend/.env
+
+# ---- Node / web
+node_modules/
+bean-plant-diseases/dist/
+bean-plant-diseases/coverage/
+
+# ---- Android build outputs & signing
+bean-plant-diseases/android/app/release/
+bean-plant-diseases/android/app/build/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# ---- Training data / experiments
 data/*
-LegumePlantDiseaseDEtector/.gradle/*
-LegumePlantDiseaseDEtector/.idea/*
-LegumePlantDiseaseDEtector/*.iml
-LegumePlantDiseaseDEtector/.gradle
-LegumePlantDiseaseDEtector/local.properties
-LegumePlantDiseaseDEtector/.idea/caches
-LegumePlantDiseaseDEtector/.idea/libraries
-LegumePlantDiseaseDEtector/.idea/modules.xml
-LegumePlantDiseaseDEtector/.idea/workspace.xml
-LegumePlantDiseaseDEtector/.idea/navEditor.xml
-LegumePlantDiseaseDEtector/.idea/assetWizardSettings.xml
-LegumePlantDiseaseDEtector/.DS_Store
-LegumePlantDiseaseDEtector/build
-LegumePlantDiseaseDEtector/captures
-LegumePlantDiseaseDEtector/.externalNativeBuild
-LegumePlantDiseaseDEtector//.cxx
-LegumePlantDiseaseDEtectorlocal.properties
+Train/datasets/
+Train/logs/
+
+# ---- Legacy Kotlin / Kivy experiments
+LegumePlantDiseaseDEtector/
 kivy-deps-build/
 kivy_venv/
-uploads/*
-.vscode
+
+# ---- Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

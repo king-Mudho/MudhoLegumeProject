@@ -1,87 +1,96 @@
-# MudhoLegumeProject
+# Legume Doctor
 
-<p><center>This Crushed my laptop the first time i ran it</center></p>
-#### Kotlin App + Train + DjangoBackend
+AI-assisted detection of bean leaf diseases (**Angular Leaf Spot**, **Bean Rust**, or **Healthy**)
+from a single photo, with treatment and prevention guidance. Available in English, with
+chiShona and isiNdebele in progress.
+
+| Part | Folder | Stack |
+|---|---|---|
+| API + web hosting | `Backend/` | Django 5.2 LTS, DRF, SimpleJWT, TensorFlow |
+| Mobile & web app | `bean-plant-diseases/` | Ionic React, Capacitor (Android/iOS), Vite |
+| Model training | `Train/` | TensorFlow / Keras, TFDS `beans` dataset |
+
+**Model:** CNN, 500×500 RGB input. On the official *beans* test split (128 images) it gets
+**80.5% accuracy**. Results with ≥ 80% confidence (77% of images) are right 88.9% of the time.
+Predictions below `ML_CONFIDENCE_THRESHOLD` are shown to users as uncertain.
+See [docs/AUDIT_AND_ROADMAP.md](docs/AUDIT_AND_ROADMAP.md).
+
+---
+
+## Quick start (local development)
+
+### 1. API
 
 ```bash
-ionic serve
-ionic capacitor run
-ionic capacitor run android
-ionic capacitor build android
-ionic capacitor run android -l --external
-ionic capacitor run ios --livereload --external
-ionic capacitor run ios --livereload-url=http://localhost:8100
-ionic build --release --prod
-vite build
+cd Backend
+python -m venv .venv && .venv/Scripts/activate      # Windows (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt                       # needs Python 3.12
+cp .env.example .env                                  # DJANGO_DEBUG=1 is fine locally
+python manage.py migrate
+python manage.py seed_diseases                        # loads the disease knowledge base
+python manage.py createsuperuser
+python manage.py runserver
 ```
 
----
+On a machine without TensorFlow, set `ML_BACKEND=fake` in `.env` to get a fixed placeholder prediction.
 
-### 1. **Project Setup and Data Retrieval**
+### 2. App
 
-- The dataset being used is 'beans', loaded using `tensorflow_datasets` (TFDS).
-- The `retrive_data()` function loads the test dataset (`test_ds`) and provides information about the dataset (`info`), including labels and shapes.
-- `get_training_data()` retrieves the training and validation datasets.
-- All datasets are returned in supervised form, i.e., `(image, label)` tuples.
+```bash
+cd bean-plant-diseases
+npm ci
+cp .env.example .env          # set VITE_API_BASE_URL=http://127.0.0.1:8000 for `npm run dev`
+npm run dev                   # http://localhost:5173
+npm run build:backend         # builds into Backend/dist so Django serves the app at /
+```
 
----
+Android: set `VITE_API_BASE_URL` to your public HTTPS API, then `npx vite build && npx cap sync android && npx cap open android`.
 
-### 2. **Data Preprocessing (Wrangling)**
+### 3. Tests
 
-- The function `wrangle_data_GenPlus()` processes the datasets:
-  - **Training set**: Images are normalized by scaling pixel values to [0, 1]. Data augmentation techniques such as horizontal flipping, zoom, and rotation are applied using `ImageDataGenerator`.
-  - **Validation and test sets**: The data is batched and prefetched for faster loading during training.
-- The function supports batching for different dataset splits (train, valid, test).
+```bash
+cd Backend && pip install -r requirements-dev.txt && pytest       # no TensorFlow needed
+cd bean-plant-diseases && npm run typecheck && npm run test.unit
+```
 
----
-
-### 3. **Model Architecture (Full CNN)**
-
-- The CNN is created using `tf.keras.Sequential` and consists of:
-  - **Input Layer**: Accepts images with shape `(500, 500, 3)` (500x500 RGB images).
-  - **Resizing Layer**: Images are resized to `(125, 125)` to reduce computational cost.
-  - **Convolutional Layers**:
-    - Three sets of Conv2D and MaxPooling layers are used for feature extraction.
-    - The first two Conv2D layers use 64 filters, while the next three use 128 filters.
-  - **Flatten Layer**: Converts the 2D feature maps to a 1D vector.
-  - **Fully Connected (Dense) Layers**:
-    - 256 units followed by 128 units, both with ReLU activation.
-    - The final output layer has 3 units (for the 3 classes in the beans dataset) with softmax activation for classification.
-- `compileModel()` compiles the model using:
-  - **Adam optimizer**
-  - **Sparse Categorical Crossentropy (loss)**: Used for multi-class classification.
-  - **Accuracy metric**
+CI runs both on every push (`.github/workflows/ci.yml`).
 
 ---
 
-### 4. **Training**
+## Production
 
-- The model is trained using `model.fit()` for 70 epochs.
-- `train_data` and `valid_data` are passed as input to train the model and validate on unseen data.
+```bash
+cp Backend/.env.example Backend/.env    # set DJANGO_DEBUG=0, DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, ...
+docker compose up --build -d             # Postgres + API + web app on :8000
+docker compose exec api python manage.py createsuperuser
+```
 
----
+Put a TLS-terminating proxy (Caddy, nginx, a cloud load balancer) in front of port 8000.
+Liveness/readiness probe: `GET /api/health/`.
 
-### 5. **History Visualization**
+## API
 
-- `plot_History()` function visualizes the training and validation loss/accuracy over epochs using Matplotlib. The plot displays the model's performance with grid lines and limits set between 0 and 1 on the y-axis.
+All endpoints are under `/api/`. Authenticate with `Authorization: Bearer <access>`.
 
----
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/token/` | – | Log in: `{username, password}` → `{access, refresh}` |
+| POST | `/token/refresh/` | – | Rotate tokens |
+| POST | `/token/logout/` | – | Revoke a refresh token |
+| POST | `/register/` | – | Create an account |
+| GET | `/me/` | ✓ | Profile + daily usage/quota |
+| POST | `/upload/image/` | ✓ | Diagnose an image (multipart `image`, JPEG/PNG/WEBP ≤ 8 MB) |
+| GET | `/diagnoses/` | ✓ | The user's diagnosis history (paginated) |
+| GET/DELETE | `/diagnoses/<id>/` | ✓ | One diagnosis |
+| GET | `/diagnoses/<id>/image/` | ✓ | The uploaded photo (owner/staff only) |
+| GET | `/diseases/`, `/diseases/<label>/` | – | Disease knowledge base |
+| GET | `/health/` | – | Health check |
 
-### 6. **Evaluation and Saving**
+Errors always include a human-readable `message` field.
 
-- The model's performance is evaluated on the test dataset using `model.evaluate(test_data)`.
-- The trained model is saved in both Keras (`.keras`) and TensorFlow Lite (`.tflite`) formats:
-  - **Keras Model**: Saved as `"legumebeans.keras"`.
-  - **TensorFlow Lite Model**:
-    - Converted using `TFLiteConverter` and saved as `"legumebeans.tflite"`. This format is useful for deploying models on mobile or edge devices.
+## Training
 
----
-
-### 7. **Additional Information**
-
-- The script uses Google Colab's file system (`drive.mount`) to mount Google Drive for accessing/saving files.
-- The batch size used during training, validation, and testing is set to 64.
-
----
-
-These notes cover the key functions, model architecture, and the training process involved in the script.
+See `Train/train.ipynb` (Colab). **Serving must use the same preprocessing as training:**
+RGB, resize to 500×500, divide pixels by 255 (`Backend/management/ml.py`).
+After retraining, copy the `.h5`/`.keras` file to the server, set `ML_MODEL_PATH`, and
+increase `ML_MODEL_VERSION` so each diagnosis records which model produced it.

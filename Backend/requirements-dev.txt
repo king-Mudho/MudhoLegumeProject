@@ -1,0 +1,13 @@
+# Everything except TensorFlow, for tests/CI (the classifier is faked).
+Django>=5.2,<5.3  # LTS
+djangorestframework>=3.15,<3.17
+djangorestframework-simplejwt>=5.3,<6
+django-cors-headers>=4.4,<5
+whitenoise>=6.7,<7
+dj-database-url>=2.2,<3
+python-dotenv>=1.0,<2
+Pillow>=10.4,<12
+numpy>=1.26
+pytest>=8,<9
+pytest-django>=4.9,<5
+ruff>=0.6
